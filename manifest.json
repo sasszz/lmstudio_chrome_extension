@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Local Qwen AI Chat",
+  "description": "Chat with your locally running Qwen model (offline).",
+  "version": "1.0",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Ask Qwen"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_on": "all_frames"
+    }
+  ]
+}
